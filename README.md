@@ -30,7 +30,7 @@ Small utility for inspecting the metadata (channels, sampling rate, filters, pro
 
 | Input | Datatype | Required | Description |
 |---|---|---|---|
-| `epo` | `neuro/meeg/mne/evoked` | yes | MNE evoked data (one or more conditions) whose `.info` is read. |
+| `evo` | `neuro/meeg/mne/evoked` | yes | MNE evoked data (one or more conditions) whose `.info` is read. Config key `evo` on brainlife.io; `epo` is accepted as an alias. |
 
 #### Outputs
 
@@ -44,7 +44,7 @@ Small utility for inspecting the metadata (channels, sampling rate, filters, pro
 
 ### On brainlife.io
 
-Open the App at [doi.org/10.25663/brainlife.app.819](https://doi.org/10.25663/brainlife.app.819), choose a `neuro/meeg/mne/evoked` dataset from your project as the `epo` input and press **Execute**. The text dump (`info.txt`) is saved to your project as `neuro/meg/fif-override` (tag `info`), and the same text is shown in the process viewer.
+Open the App at [doi.org/10.25663/brainlife.app.819](https://doi.org/10.25663/brainlife.app.819), choose a `neuro/meeg/mne/evoked` dataset from your project as the `evo` input and press **Execute**. The text dump (`info.txt`) is saved to your project as `neuro/meg/fif-override` (tag `info`), and the same text is shown in the process viewer.
 
 ### Locally
 
@@ -57,11 +57,11 @@ You need [Singularity/Apptainer](https://apptainer.org/); the App runs in `brain
    cd info-evoked
    ```
 
-2. Create `config.json` with the path to your evoked file:
+2. Create `config.json` with the path to your evoked file (`epo` is accepted as an alias of `evo`):
 
    ```json
    {
-       "epo": "/path/to/sub-01_task-example_ave.fif"
+       "evo": "/path/to/sub-01_task-example_ave.fif"
    }
    ```
 
@@ -73,12 +73,15 @@ The App reads a single configuration key, its input file (see Inputs above); it 
 
 | key | type | default | description |
 |---|---|---|---|
-| `epo` | string | required | Path to the evoked MNE data (`.fif`) whose `.info` is read. |
+| `evo` | string | required | Path to the evoked MNE data (`.fif`) whose `.info` is read. This is the input id registered on brainlife.io. |
+| `epo` | string | none | Alias of `evo`, used only when `evo` is absent or empty. |
+
+If neither `evo` nor `epo` is set, the App writes an error message to `product.json` and exits.
 
 ## Local Testing
 
 ```bash
-# Edit config.json to point "epo" at an evoked file, then (with MNE-Python installed):
+# Edit config.json to point "evo" (or its alias "epo") at an evoked file, then (with MNE-Python installed):
 python main.py
 ```
 

@@ -5,7 +5,7 @@ This app loads evoked MNE data and writes a text dump of each evoked
 condition's `info` structure, also surfacing it in product.json.
 
 Inputs:
-    - epo: Path to evoked MNE data (.fif)
+    - evo: Path to evoked MNE data (.fif); `epo` is accepted as an alias
 
 Outputs:
     - out_dir/info.txt: Text dump of the evoked info structures
@@ -37,10 +37,12 @@ ensure_output_dirs('out_dir')
 
 # Load configuration
 config = load_config()
-require_config_keys(config, ['epo'])
+# The registered brainlife.io input id is `evo`; `epo` is kept as an alias
+input_key = 'epo' if config.get('evo') is None and config.get('epo') is not None else 'evo'
+require_config_keys(config, [input_key])
 
 # == LOAD DATA ==
-fname = config['epo']
+fname = config[input_key]
 evo = mne.read_evokeds(fname)
 # read info from each evoked list element
 info = [evo[i].info for i in range(len(evo))]
